@@ -35,6 +35,10 @@ def main():
     p.add_argument("--coverage-weight", type=float, default=0.0)
     p.add_argument("--fairness-weight", type=float, default=0.0)
     p.add_argument("--reward-scale", type=float, default=0.1)
+    p.add_argument("--fair-time-only", action="store_true",
+                   help="fairness weights on response time only, not the late penalty (v1)")
+    p.add_argument("--mask-occupied", action="store_true",
+                   help="PPO only: rule out stations another available ambulance holds")
     p.add_argument("--raw-obs", action="store_true",
                    help="leave out the per-station coverage features (ablation)")
     p.add_argument("--hp", nargs="*", default=[],
@@ -47,7 +51,9 @@ def main():
     cfg = CONFIGS[args.config](coverage_weight=args.coverage_weight,
                                reward_scale=args.reward_scale,
                                station_features=not args.raw_obs,
-                               fairness_weight=args.fairness_weight)
+                               fairness_weight=args.fairness_weight,
+                               fair_late_penalty=not args.fair_time_only,
+                               mask_occupied=args.mask_occupied)
     steps = args.steps or DEFAULT_STEPS[args.algo]
     name = f"{args.config}_{args.algo}_{args.tag}_s{args.seed}"
     print(f"Training {name} for {steps} decision steps", flush=True)

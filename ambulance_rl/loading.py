@@ -17,7 +17,9 @@ def run_config(args: dict, **overrides):
     kw = dict(coverage_weight=args.get("coverage_weight", 0.0),
               reward_scale=args.get("reward_scale", 0.1),
               station_features=not args.get("raw_obs", False),
-              fairness_weight=args.get("fairness_weight", 0.0))
+              fairness_weight=args.get("fairness_weight", 0.0),
+              fair_late_penalty=not args.get("fair_time_only", False),
+              mask_occupied=args.get("mask_occupied", False))
     kw.update(overrides)
     return CONFIGS[args["config"]](**kw)
 

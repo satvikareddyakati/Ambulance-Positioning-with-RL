@@ -49,6 +49,8 @@ def train_dqn(cfg, total_steps=200_000, seed=0, lr=1e-4, batch_size=128, buffer_
     1,000 / eps over 50% of 150k steps ended at 10.13 min; these settings ended at
     9.38 min. Tuning was two trials in total; say so in the report.
     """
+    if cfg.mask_occupied:
+        raise NotImplementedError("action masking is only implemented for PPO")
     rng = set_seed(seed)
     env = AmbulanceEnv(cfg)
     days = DayStream(env, seed)

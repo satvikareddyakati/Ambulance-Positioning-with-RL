@@ -65,6 +65,8 @@ def train_ippo(cfg, total_steps=600_000, seed=0, rollout=2048, epochs=10, miniba
                max_grad=0.5, hidden=128, eval_every=10_000, log=print):
     """rollout = total decisions per update round (shared across agents)."""
     from .env import AmbulanceEnv
+    if cfg.mask_occupied:
+        raise NotImplementedError("action masking is only implemented for PPO")
     set_seed(seed)
     env = AmbulanceEnv(cfg)
     days = DayStream(env, seed)

@@ -47,7 +47,8 @@ def greedy_policy(net: nn.Module, logits_fn=None):
         out = net(torch.as_tensor(obs, dtype=torch.float32).unsqueeze(0))
         if logits_fn is not None:
             out = logits_fn(out)
-        return int(out.argmax(dim=1).item())
+        mask = torch.as_tensor(sim.action_mask()).unsqueeze(0)
+        return int(out.masked_fill(~mask, -torch.inf).argmax(dim=1).item())
     return policy
 
 
