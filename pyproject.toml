@@ -1,0 +1,8 @@
+[project]
+name = "ambulance-rl"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["numpy", "gymnasium>=0.29", "matplotlib", "pandas", "torch", "stable-baselines3"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

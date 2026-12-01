@@ -1,0 +1,7 @@
+numpy
+gymnasium>=0.29
+matplotlib
+pandas
+torch
+stable-baselines3
+pytest

@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.env
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+
+# Office temp files
+~$*
+
+# LaTeX build artifacts
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+
+# Model checkpoints (.pt) — excluded by default; seed-0 models needed for figures are force-added
+*.pt
+
+# LaTeX compiled PDF (compile locally from main.tex)
+report/main.pdf
+
+# Private / submission files
+report/contribution_statement_template.md
+docs/team_info.md
+docs/.Rhistory
+.claude/
+
+# Old results folders (kept on disk for reference, not in repo)
+results_old/
+results old/
