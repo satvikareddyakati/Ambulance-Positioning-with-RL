@@ -84,7 +84,7 @@ single biggest improvement: removing them raised mean response time from 8.37 to
 | Max coverage | 10.20 | 45.9 | — |
 | PPO (3 seeds, 600k steps) | 12.35 ± 0.26 | 33.0 | +2.16 ± 0.10 |
 | PPO (5 seeds, 1.5M steps) | **11.74 ± 0.06** | 35.9 | **+1.55 ± 0.11** |
-| PPO, masked (3 seeds, 600k steps) | 10.48 ± 0.04 | 43.8 | +0.29 ± 0.10 |
+| PPO, masked (5 seeds, 600k steps) | 10.49 ± 0.03 | 43.5 | +0.29 ± 0.10 |
 
 ## Repo layout
 

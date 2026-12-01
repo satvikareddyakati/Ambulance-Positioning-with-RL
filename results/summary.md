@@ -43,7 +43,7 @@ Best learned method on main: **PPO + coverage reward** (figures use seed 0).
 | Nearest station | 11.42 | 21.00 | 37.6 | 14.75 | 4.54 | +1.20 ± 0.16 | — |
 | Max coverage | 10.20 | 19.00 | 45.9 | 17.39 | 9.95 | — | — |
 | PPO | 12.35 ± 0.26 | 22.36 | 33.0 | 20.93 | 12.50 | +2.16 ± 0.10 | 3 |
-| PPO, occupied stations masked | 10.48 ± 0.04 | 19.00 | 43.8 | 16.90 | 8.55 | +0.29 ± 0.10 | 3 |
+| PPO, occupied stations masked | 10.49 ± 0.03 | 19.00 | 43.5 | 17.09 | 8.75 | +0.29 ± 0.10 | 5 |
 | PPO, 1.5M steps | 11.74 ± 0.06 | 21.15 | 35.9 | 19.01 | 10.01 | +1.55 ± 0.11 | 5 |
 
 Best learned method on big: **PPO, occupied stations masked** (figures use seed 0).
