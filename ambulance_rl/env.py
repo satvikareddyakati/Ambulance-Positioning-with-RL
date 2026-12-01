@@ -54,14 +54,10 @@ class AmbulanceEnv(gym.Env):
         self._n_seen = len(sim.reached)
         rts = np.array([sim.calls[i].response_time for i in new])
         zones = np.array([sim.calls[i].zone for i in new], dtype=int)
-        late = (rts > cfg.threshold).astype(float)
-        # Per-call weight: 1 when fairness_weight = 0; zone_fair_weight when it is 1.
+        n_late = int(np.sum(rts > cfg.threshold))
         fw = cfg.fairness_weight
-        w = (1 - fw) + fw * cfg.zone_fair_weight[zones]
-        time_cost = (w * rts).sum()
-        late_w = w if cfg.fair_late_penalty else np.ones_like(w)
-        late_cost = cfg.late_penalty * (late_w * late).sum()
-        reward = -(time_cost + late_cost) + cfg.coverage_weight * coverage
+        time_cost = (1 - fw) * rts.sum() + fw * (rts * cfg.zone_fair_weight[zones]).sum()
+        reward = -(time_cost + cfg.late_penalty * n_late) + cfg.coverage_weight * coverage
         reward *= cfg.reward_scale
 
         terminated = sim.done
