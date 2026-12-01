@@ -1,0 +1,74 @@
+Evaluating Plain PPO (5 seeds on 10 val days)...
+Evaluating PPO fair w=0.3 (5 seeds on 10 val days)...
+Evaluating PPO fair w=0.5 (5 seeds on 10 val days)...
+
+Zone call counts on 10 validation days (508 calls total).
+Zone mean response time is from plain PPO (avg over seeds), for reference.
+ Zone   Calls    Plain mean (min)
+----------------------------------
+    0      18               10.79
+    1      30                9.28
+    2      34                8.74
+    3      33                8.53
+    4      25               10.92
+    5      44                7.37
+    6      58                7.49
+    7      38                9.66
+    8      40                9.08
+    9      51                8.27
+   10      23                8.96
+   11      19               10.94
+   12      32                8.66
+   13      28                6.89
+   14      17               10.46
+   15      18                9.97
+
+Plain PPO (5 seeds):
+  Seed 0: val mean = 8.562 min   zone gap = 4.405 min
+  Seed 1: val mean = 8.910 min   zone gap = 5.433 min
+  Seed 2: val mean = 8.856 min   zone gap = 4.122 min
+  Seed 3: val mean = 8.789 min   zone gap = 4.159 min
+  Seed 4: val mean = 8.944 min   zone gap = 4.752 min
+  Average: val mean = 8.812 min   zone gap = 4.574 min
+
+PPO fair w=0.3 (5 seeds):
+  Seed 0: val mean = 9.171 min   zone gap = 5.466 min
+  Seed 1: val mean = 9.251 min   zone gap = 5.937 min
+  Seed 2: val mean = 9.039 min   zone gap = 5.898 min
+  Seed 3: val mean = 8.719 min   zone gap = 5.498 min
+  Seed 4: val mean = 8.940 min   zone gap = 5.592 min
+  Average: val mean = 9.024 min   zone gap = 5.678 min
+
+PPO fair w=0.5 (5 seeds):
+  Seed 0: val mean = 9.221 min   zone gap = 5.680 min
+  Seed 1: val mean = 9.096 min   zone gap = 5.475 min
+  Seed 2: val mean = 9.066 min   zone gap = 5.470 min
+  Seed 3: val mean = 9.123 min   zone gap = 5.035 min
+  Seed 4: val mean = 8.927 min   zone gap = 5.430 min
+  Average: val mean = 9.087 min   zone gap = 5.418 min
+
+========================================================
+Summary (validation days, averages over seeds)
+========================================================
+  Setting             Val mean (min)  Zone gap (min)
+----------------------------------------------------
+  Plain PPO                    8.812           4.574
+  PPO fair w=0.3               9.024           5.678
+  PPO fair w=0.5               9.087           5.418
+
+Reference: plain PPO val mean = 8.812 min
+Constraint: candidate val mean <= 8.812 + 0.2 = 9.012 min
+
+========================================================
+Selection
+========================================================
+  ppo_fair03: mean=9.024  gap=5.678  [EXCLUDED - 0.012 min above cutoff]
+  ppo_fair05: mean=9.087  gap=5.418  [EXCLUDED - 0.074 min above cutoff]
+
+No fairness candidate meets the constraint.
+Options: (a) report both weights as negative results alongside w=1,
+         (b) relax the 0.2 min constraint.
+
+Decision: option (a). Both weights are reported as an ablation. The 0.2 min
+constraint was fixed before seeing results and was not relaxed. Neither weight
+reduced the validation zone gap compared with plain PPO.
