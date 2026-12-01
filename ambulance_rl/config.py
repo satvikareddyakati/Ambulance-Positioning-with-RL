@@ -43,6 +43,8 @@ class CityConfig:
     reward_scale: float = 1.0           # multiplies the whole reward (useful for neural nets)
     station_features: bool = True       # add per-station coverage features to the observation
     fairness_weight: float = 0.0        # 0 = every call counts the same; 1 = every zone counts the same
+    fair_late_penalty: bool = True      # fairness weights also apply to the late penalty (False = v1: time only)
+    mask_occupied: bool = False         # learners may not pick a station another available ambulance holds
     shift: tuple | None = None          # (zone, start_hour, end_hour, multiplier): unexpected demand change
 
     def __post_init__(self):

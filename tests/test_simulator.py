@@ -164,3 +164,66 @@ def test_big_city_and_multi_agent_run():
     env = AmbulanceEnv(tiny_config())
     run_day(env, mp.policy(), seed=0)
     assert all(c.response_time is not None for c in env.sim.calls)
+
+
+def _fair_total(cfg, seed=2):
+    env = AmbulanceEnv(cfg)
+    env.reset(seed=seed)
+    seen = len(env.sim.reached)
+    total, terminated = 0.0, False
+    while not terminated:
+        _, r, terminated, _, _ = env.step(0)
+        total += r
+    return -total, [env.sim.calls[i] for i in env.sim.reached[seen:]]
+
+
+def test_fairness_weights_late_penalty_too():
+    cfg = main_config(fairness_weight=1.0)
+    cost, later = _fair_total(cfg)
+    expected = sum(cfg.zone_fair_weight[c.zone]
+                   * (c.response_time + cfg.late_penalty * (c.response_time > cfg.threshold))
+                   for c in later)
+    assert cost == pytest.approx(expected)
+
+
+def test_fair_time_only_keeps_late_penalty_unweighted():
+    cfg = main_config(fairness_weight=1.0, fair_late_penalty=False)
+    cost, later = _fair_total(cfg)
+    expected = sum(cfg.zone_fair_weight[c.zone] * c.response_time
+                   + cfg.late_penalty * (c.response_time > cfg.threshold) for c in later)
+    assert cost == pytest.approx(expected)
+
+
+def test_mask_rules_out_occupied_stations():
+    from ambulance_rl.config import big_config
+    cfg = big_config(mask_occupied=True)
+    env = AmbulanceEnv(cfg)
+    env.reset(seed=0)
+    checked = 0
+    while env.sim.pending is not None:
+        sim = env.sim
+        occupied = {o.station for o in sim.ambulances
+                    if o.available and o.id != sim.pending and o.station is not None}
+        mask = sim.action_mask()
+        assert set(np.flatnonzero(~mask)) == occupied
+        checked += len(occupied)
+        env.step(int(np.flatnonzero(mask)[0]))
+    assert checked > 0
+    assert AmbulanceEnv(big_config()).sim.cfg.mask_occupied is False
+
+
+def test_masked_ppo_runs_and_never_picks_masked_station():
+    from ambulance_rl.ppo import train_ppo
+    from ambulance_rl.deep_common import greedy_policy
+    cfg = main_config(reward_scale=0.1, mask_occupied=True)
+    net, info = train_ppo(cfg, total_steps=300, rollout=150, seed=0, eval_every=0,
+                          log=lambda m: None)
+    pol = greedy_policy(net)
+    env = AmbulanceEnv(cfg)
+
+    def checked(obs, sim):
+        a = pol(obs, sim)
+        assert sim.action_mask()[a]
+        return a
+    run_day(env, checked, seed=0)
+    assert all(c.response_time is not None for c in env.sim.calls)
