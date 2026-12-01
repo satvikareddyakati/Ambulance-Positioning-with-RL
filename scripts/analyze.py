@@ -31,7 +31,9 @@ LABELS = {"home": "Return home", "nearest": "Nearest station", "max_coverage": "
           "tabular_plain": "Tabular Q", "dqn_plain": "DQN", "ppo_plain": "PPO",
           "dqn_cov": "DQN + coverage reward", "ppo_cov": "PPO + coverage reward",
           "ppo_raw": "PPO, raw observation (no station features)",
-          "ppo_fair": "PPO + fairness reward", "ippo_plain": "Multi-agent PPO (one network per ambulance)",
+          "ppo_fair": "PPO + fairness reward (time only)",
+          "ppo_fair2": "PPO + fairness reward (time and late penalty)",
+          "ppo_mask": "PPO, occupied stations masked", "ippo_plain": "Multi-agent PPO (one network per ambulance)",
     "ppo_long12": "PPO, 1.2M steps",
     "ppo_long15": "PPO, 1.5M steps",
     "ppo_ent003": "PPO, entropy 0.003",
@@ -73,11 +75,12 @@ def method_row(label, runs, ref):
     """runs: list of dicts with 'test'. Seed-level mean ± CI, plus paired diff vs ref."""
     t = [r["test"] for r in runs]
     zone_gap = [np.nanmax(x["zone_mean"]) - np.nanmin(x["zone_mean"]) for x in t]
+    slowest = [np.nanmax(x["zone_mean"]) for x in t]
     days = np.nanmean([x["day_means"] for x in t], axis=0)
     diff = days - np.array(ref["day_means"])
     return (f"| {label} | {np.mean([x['mean'] for x in t]):.2f} ± {ci95([x['mean'] for x in t]):.2f} "
             f"| {np.mean([x['p90'] for x in t]):.2f} | {np.mean([x['pct_within'] for x in t]):.1f} "
-            f"| {np.mean(zone_gap):.2f} | {diff.mean():+.2f} ± {ci95(diff):.2f} | {len(t)} |")
+            f"| {np.mean(slowest):.2f} | {np.mean(zone_gap):.2f} | {diff.mean():+.2f} ± {ci95(diff):.2f} | {len(t)} |")
 
 
 def baseline_row(label, m, ref):
@@ -85,7 +88,7 @@ def baseline_row(label, m, ref):
     diff = np.array(m["day_means"]) - np.array(ref["day_means"])
     d = "—" if m is ref else f"{diff.mean():+.2f} ± {ci95(diff):.2f}"
     return (f"| {label} | {m['mean']:.2f} | {m['p90']:.2f} | {m['pct_within']:.1f} "
-            f"| {gap:.2f} | {d} | — |")
+            f"| {np.nanmax(m['zone_mean']):.2f} | {gap:.2f} | {d} | — |")
 
 
 def actions_by_hour(cfg, policy, seeds):
@@ -112,7 +115,7 @@ def main():
 
     lines = ["# Results", "",
              "Test set: the same 100 simulated days for every method. Learned methods: mean ± 95% CI "
-             "over training seeds. *Zone gap* = slowest zone mean − fastest zone mean. "
+             "over training seeds. *Slowest zone* = mean response time in the worst-served zone. *Zone gap* = slowest zone mean − fastest zone mean. "
              "*vs max coverage* = paired per-day difference in mean response time "
              "(negative = faster than max coverage), ± 95% CI over the 100 days.", ""]
     for cname in ("tiny", "main", "big", "nyc"):
@@ -125,8 +128,8 @@ def main():
         base = baseline_results(cfg, TEST_SEEDS, "test")
         ref = base["max_coverage"]
         lines += [f"## {cname} city", "",
-                  "| Method | Mean (min) | p90 (min) | ≤ 8 min (%) | Zone gap (min) | vs max coverage (min) | Seeds |",
-                  "|---|---|---|---|---|---|---|"]
+                  "| Method | Mean (min) | p90 (min) | ≤ 8 min (%) | Slowest zone (min) | Zone gap (min) | vs max coverage (min) | Seeds |",
+                  "|---|---|---|---|---|---|---|---|"]
         lines += [baseline_row(LABELS[n], m, ref) for n, m in base.items()]
         order = [k for k in LABELS if k in methods]
         lines += [method_row(LABELS[k], methods[k], ref) for k in order]
@@ -160,7 +163,7 @@ def main():
 
         # Best learned method: per-zone map and where it sends ambulances by hour.
         if cname != "tiny" and deep:
-            deep_best = [k for k in deep if k.endswith(("_plain", "_cov"))]
+            deep_best = [k for k in deep if k.endswith(("_plain", "_cov", "_mask"))]
             best = min(deep_best, key=lambda k: np.mean([r["test"]["mean"] for r in methods[k]]))
             best_run = min(methods[best], key=lambda r: r["args"]["seed"])
             pol = load_policy(best_run["path"])[1]
