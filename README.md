@@ -22,13 +22,14 @@ cities of increasing size.
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                    # 19 sanity tests (~10 seconds)
+pytest -q                                    # 23 sanity tests (~15 seconds)
 python scripts/run_baselines.py --config main
 sh scripts/run_all.sh                        # all experiments + analysis, ~4.5-5 h on one CPU
 ```
 
 `run_all.sh` runs the core experiments first (~2.5-3 h, prints `CORE DONE`), then the
-stretch goals (~2 h). It skips finished runs, so it can be stopped and restarted.
+stretch goals (~2.5 h, adds fair v2, masked PPO, and extended ablations). It skips
+finished runs, so it can be stopped and restarted.
 
 **On Google Colab:** upload the folder, `pip install -r requirements.txt`, then
 `!sh scripts/run_all.sh`. Download `results/` before the session ends.
@@ -68,6 +69,8 @@ Learned methods: mean ± 95% CI over training seeds.
 | PPO | 8.37 ± 0.02 | 59.8 | +0.15 ± 0.10 |
 | PPO + coverage reward | **8.28 ± 0.07** | 61.1 | **+0.07 ± 0.10** (tied) |
 | PPO, raw observation | 8.91 ± 0.03 | 54.4 | +0.70 ± 0.13 |
+| PPO fair v1, w=1 | 8.39 ± 0.07 | 60.0 | +0.17 ± 0.11 |
+| PPO fair v2, w=1 | 8.60 ± 0.05 | 57.8 | +0.38 ± 0.10 |
 
 Station features (travel time, demand coverage, idle count per station) were the
 single biggest improvement: removing them raised mean response time from 8.37 to 8.91 min.
@@ -81,6 +84,7 @@ single biggest improvement: removing them raised mean response time from 8.37 to
 | Max coverage | 10.20 | 45.9 | — |
 | PPO (3 seeds, 600k steps) | 12.35 ± 0.26 | 33.0 | +2.16 ± 0.10 |
 | PPO (5 seeds, 1.5M steps) | **11.74 ± 0.06** | 35.9 | **+1.55 ± 0.11** |
+| PPO, masked (3 seeds, 600k steps) | 10.48 ± 0.04 | 43.8 | +0.29 ± 0.10 |
 
 ## Repo layout
 
