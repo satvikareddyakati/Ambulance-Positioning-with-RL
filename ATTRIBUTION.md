@@ -13,7 +13,7 @@ with the course instructor's permission, and reviewed and tested by the team.
 - **Stable-Baselines3** — used only in `scripts/sb3_check.py` to validate our PPO implementation; no SB3 code appears in the main codebase
 - **NumPy** — numerical computations
 - **Matplotlib** — figures
-- **SciPy** — statistics
+- **pandas** — reading the NYC EMS CSV in `scripts/process_nyc.py`
 
 ## Data
 

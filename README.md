@@ -168,6 +168,6 @@ big-city stations-by-hour heatmap without retraining.
 > All code in this repository was written for this project with the help of
 > Claude (Anthropic), with the instructor's permission, and reviewed by the team.
 > Stable-Baselines3 is used only in `scripts/sb3_check.py`.
-> Libraries used: PyTorch, Gymnasium, NumPy, Matplotlib, SciPy, pandas.
+> Libraries used: PyTorch, Gymnasium, NumPy, Matplotlib, pandas.
 
 See `ATTRIBUTION.md` for a full statement.
