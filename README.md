@@ -163,6 +163,20 @@ All trained model checkpoints are included in `results/runs/` (all under 2 MB ea
 `make_report_figures.py` uses `results/runs/big_ppo_long15_s0.pt` to regenerate the
 big-city stations-by-hour heatmap without retraining.
 
+## Team contributions
+
+| Area | Files | Owner |
+|---|---|---|
+| Simulator, city configurations, environment and reward (coverage, fairness, action masks) | `ambulance_rl/simulator.py`, `config.py`, `env.py` | Akati Satvika Reddy |
+| Baselines, metrics and test-day evaluation | `ambulance_rl/baselines.py`, `metrics.py`, `evaluate.py`, `scripts/run_baselines.py` | Akati Satvika Reddy |
+| Sanity tests, NYC data processing, demand-shift experiment, report corrections | `tests/`, `scripts/process_nyc.py`, `scripts/eval_shift.py`, `report_updates.md` | Akati Satvika Reddy |
+| RL agents: tabular Q, Double DQN, PPO, multi-agent PPO | `ambulance_rl/tabular_q.py`, `dqn.py`, `ppo.py`, `ppo_multi.py`, `deep_common.py`, `loading.py` | Hasini Kavuru |
+| Training, analysis, fairness selection and report figures | `scripts/train_*.py`, `sb3_check.py`, `analyze.py`, `eval_fairness_val.py`, `make_report_figures.py`, `run_all.sh` | Hasini Kavuru |
+| Experiment runs and results | `results/` | Hasini Kavuru |
+
+The two parts are about the same size (about 1,250 lines of code each). The report was
+written together.
+
 ## Attribution
 
 > All code in this repository was written for this project with the help of
