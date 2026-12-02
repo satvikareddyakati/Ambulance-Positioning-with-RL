@@ -3,7 +3,7 @@
 **Team:** Hasini Kavuru, Akati Satvika Reddy  
 **Course:** CSCE 642 Deep Reinforcement Learning, Texas A&M University  
 **Report:** The final report was submitted on Canvas.  
-**Video:** [presentation/Ambulance_RL_Video.mp4](presentation/Ambulance_RL_Video.mp4) (4 min 17 s)
+**Video:** [VIDEO LINK TBD]
 
 ## Problem
 
@@ -107,7 +107,6 @@ single biggest improvement: removing them raised mean response time from 8.37 to
 | `scripts/process_nyc.py` | NYC EMS CSV → data/nyc_params.json |
 | `tests/test_simulator.py` | 23 sanity tests |
 | `presentation/Ambulance_RL_Presentation.pptx` | Presentation slides, with the talk script in the speaker notes |
-| `presentation/Ambulance_RL_Video.mp4` | Recorded presentation video |
 
 ## Model
 
