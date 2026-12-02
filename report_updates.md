@@ -2,7 +2,7 @@
 
 Each block names the section it replaces and gives LaTeX ready to paste. New numbers
 come from `results/runs/main_ppo_fair2_s*.json` (5 seeds) and
-`results/runs/big_ppo_mask_s*.json` (3 seeds), all 600k steps, same 100 test days.
+`results/runs/big_ppo_mask_s*.json` (5 seeds), all 600k steps, same 100 test days.
 
 ---
 
@@ -14,9 +14,9 @@ come from `results/runs/main_ppo_fair2_s*.json` (5 seeds) and
 Scaling to a twenty-by-twenty city with 20 stations is harder: plain PPO is
 $1.55 \pm 0.11$ minutes behind max coverage even after 1.5 million training steps.
 Ruling out stations that another free ambulance already holds (an action mask)
-brings PPO to $10.48 \pm 0.04$ minutes after only 600k steps, within
+brings PPO to $10.49 \pm 0.03$ minutes after only 600k steps, within
 $0.29 \pm 0.10$ minutes of max coverage and level with return home
-($-0.04 \pm 0.14$ minutes). A fairness
+($-0.04 \pm 0.13$ minutes). A fairness
 reward that weights each zone equally speeds up the quietest zone by 2.6 minutes
 but does not shrink the gap between the slowest and fastest zones.
 ```
@@ -83,11 +83,11 @@ Rename the existing "PPO + fairness" row to "PPO fair v1 ($w=1$)".
 ### Table 3 (big city) — add a row and update the caption
 
 ```latex
-PPO, masked (600k) & $10.48 \pm 0.04$ & 19.00 & 43.8 & 8.55 & $+0.29 \pm 0.10$ \\
+PPO, masked (600k) & $10.49 \pm 0.03$ & 19.00 & 43.5 & 8.75 & $+0.29 \pm 0.10$ \\
 ```
 
 Caption: `PPO (600k): 3 seeds. PPO (1.5M): 5 seeds. PPO, masked: occupied stations
-ruled out, 3 seeds, 600k steps.`
+ruled out, 5 seeds, 600k steps.`
 
 ### Table 4 (shifted conditions) — rename the old fairness row and add the new one
 
@@ -108,11 +108,11 @@ choosing a station at random (12.72~min) and worse than choosing at random among
 unoccupied stations (11.40~min). Training to 1.5M steps improves this to
 $11.74 \pm 0.06$~min, still $1.55 \pm 0.11$~min behind max coverage. The problem
 is the 20-way choice, not the training length. With occupied stations masked
-(Section~III-C), PPO reaches $10.48 \pm 0.04$~min after 600k steps: tied with
-return home (paired difference $-0.04 \pm 0.14$~min), faster than nearest
+(Section~III-C), PPO reaches $10.49 \pm 0.03$~min after 600k steps: tied with
+return home (paired difference $-0.04 \pm 0.13$~min), faster than nearest
 station (11.42), and $0.29 \pm 0.10$~min behind
-max coverage. It is also fairer than max coverage (zone gap 8.55 vs.\ 9.95~min;
-slowest zone 16.90 vs.\ 17.39~min). The 1.5M-step run was not masked, so its
+max coverage. It is also fairer than max coverage (zone gap 8.75 vs.\ 9.95~min;
+slowest zone 17.09 vs.\ 17.39~min). The 1.5M-step run was not masked, so its
 figures (Fig.~5) show the unmasked policy.
 ```
 
@@ -196,7 +196,7 @@ on its own: it beats return home there during the evening surge (8.69 vs.\
 
 ```latex
 \emph{Big city.} The masked policy is still $0.29 \pm 0.10$~min behind max
-coverage and was trained with 3 seeds for 600k steps; we did not combine masking
+coverage and was trained for 600k steps; we did not combine masking
 with longer training or the coverage bonus. Masking is implemented for PPO only.
 ```
 
