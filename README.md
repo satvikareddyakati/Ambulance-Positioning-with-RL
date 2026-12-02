@@ -5,11 +5,6 @@
 **Report:** The final report was submitted on Canvas.  
 **Video:** [VIDEO LINK TBD]
 
-> **AI assistance.** The project idea, problem formulation, and proposal are the team's own
-> work. The code in this repository was written with the help of Claude (Anthropic), with the
-> instructor's permission, and reviewed by the team. Stable-Baselines3 is used only in
-> `scripts/sb3_check.py` to validate our PPO implementation.
-
 ## Problem
 
 When an ambulance finishes a call, the agent picks which station it should drive to and wait
@@ -179,9 +174,11 @@ written together.
 
 ## Attribution
 
-> All code in this repository was written for this project with the help of
-> Claude (Anthropic), with the instructor's permission, and reviewed by the team.
 > Stable-Baselines3 is used only in `scripts/sb3_check.py`.
 > Libraries used: PyTorch, Gymnasium, NumPy, Matplotlib, pandas.
 
 See `ATTRIBUTION.md` for a full statement.
+
+> **AI assistance.** The project idea, problem formulation, and proposal are the team's own
+> work. The code in this repository was written with the help of Claude (Anthropic), and reviewed by the team. Stable-Baselines3 is used only in
+> `scripts/sb3_check.py` to validate our PPO implementation.
