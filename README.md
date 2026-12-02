@@ -179,6 +179,7 @@ written together.
 
 See `ATTRIBUTION.md` for a full statement.
 
-> **AI assistance.** The project idea, problem formulation, and proposal are the team's own
+## **AI assistance.**
+> The project idea, problem formulation, and proposal are the team's own
 > work. The code in this repository was written with the help of Claude (Anthropic), and reviewed by the team. Stable-Baselines3 is used only in
 > `scripts/sb3_check.py` to validate our PPO implementation.
