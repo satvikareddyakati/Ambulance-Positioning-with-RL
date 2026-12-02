@@ -105,7 +105,7 @@ single biggest improvement: removing them raised mean response time from 8.37 to
 | `scripts/eval_shift.py` | Test policies on shifted-demand scenarios |
 | `scripts/eval_fairness_val.py` | Fairness weight selection on validation days |
 | `scripts/process_nyc.py` | NYC EMS CSV → data/nyc_params.json |
-| `tests/test_simulator.py` | 19 sanity tests |
+| `tests/test_simulator.py` | 23 sanity tests |
 
 ## Model
 
