@@ -3,7 +3,7 @@
 **Team:** Hasini Kavuru, Akati Satvika Reddy  
 **Course:** CSCE 642 Deep Reinforcement Learning, Texas A&M University  
 **Report:** The final report was submitted on Canvas.  
-**Video:** [VIDEO LINK TBD]
+**Video:** https://youtu.be/fV6JVvHbTCE
 
 ## Problem
 
